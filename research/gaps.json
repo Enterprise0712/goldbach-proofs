@@ -13780,6 +13780,30 @@
       "route_source": "bilinear-minor-dispersion"
     },
     {
+      "id": "L-goldbach-bv-endpoint-split",
+      "statement": "let E := fun (X q a : ℕ) => |∑ n ∈ (Finset.Icc 1 X).filter (fun n => Nat.mod n q = Nat.mod a q), (ArithmeticFunction.vonMangoldt : ℕ → ℝ) n - (X : ℝ) / (q.totient : ℝ)|\n(∀ A : ℝ, 0 < A → ∀ b : ℝ, 0 < b → ∃ B : ℕ → ℝ, ∃ X0 : ℕ, ∀ X ≥ X0,\n  (∀ q ∈ Finset.Icc (⌊(X : ℝ) ^ (1 / 2 : ℝ) * (Real.log (X : ℝ)) ^ (-b)⌋₊ + 1) ⌊(X : ℝ) ^ (1 / 2 : ℝ)⌋₊, ∀ a, Nat.Coprime a q → E X q a ≤ B q) ∧\n  ∑ q ∈ Finset.Icc (⌊(X : ℝ) ^ (1 / 2 : ℝ) * (Real.log (X : ℝ)) ^ (-b)⌋₊ + 1) ⌊(X : ℝ) ^ (1 / 2 : ℝ)⌋₊, B q ≤ (X : ℝ) / Real.log (X : ℝ) ^ A) →\n∀ A : ℝ, 0 < A → ∃ C : ℝ, 0 < C ∧ ∃ X0 : ℝ, ∀ X : ℕ, (X : ℝ) ≥ X0 →\n  ∃ B : ℕ → ℝ, (∀ q ∈ Finset.Icc 1 ⌊(X : ℝ) ^ (1 / 2 : ℝ)⌋₊, ∀ a, Nat.Coprime a q → E X q a ≤ B q) ∧\n  ∑ q ∈ Finset.Icc 1 ⌊(X : ℝ) ^ (1 / 2 : ℝ)⌋₊, B q ≤ C * (X : ℝ) / Real.log (X : ℝ) ^ A",
+      "plain_statement": {
+        "zh": "端点 BV 拆分 · 归约 · 顶端段（任意 b>0）推出端点 q≤⌊√X⌋ 的 BV 前提；小模数段由已验证 roughFifthBV 供给。",
+        "en": "Endpoint BV split · reduction · the top segment (for every b>0) implies the endpoint q<=floor(sqrt X) BV premise; the small-modulus segment is supplied by the verified roughFifthBV."
+      },
+      "brief": {
+        "zh": "把 [1,⌊√X] 拆成 [1,Qs] 与 (Qs,⌊√X]，Qs=⌊√X/(log X)^b⌋。小段用已验证 BV 的逐类上确界，顶段用前提 Bt；求和拆分+三角不等式得 C=M+1。",
+        "en": "Split [1,floor(sqrt X)] into [1,Qs] and (Qs,floor(sqrt X)] with Qs=floor(sqrt X/(log X)^b). The small part uses the verified BV per-class supremum, the top part uses the premise Bt; sum splitting + triangle inequality give C=M+1."
+      },
+      "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/research/problems/goldbach/routes/bv-endpoint-split/README.md",
+      "program": "correlation",
+      "role": "lemma",
+      "parallel": true,
+      "depends_on": [],
+      "imports": [
+        "Conjectures.TwinPrimes.UnconditionalShort"
+      ],
+      "module": "Conjectures.Goldbach.BvEndpointSplit",
+      "file": "lean/Conjectures/Goldbach/BvEndpointSplit.lean",
+      "track": "bv-endpoint-split",
+      "route_source": "bv-endpoint-split"
+    },
+    {
       "id": "L-goldbach-deep-even-fejer-local-energy",
       "file": "lean/Conjectures/Goldbach/DeepEvenFejerLocalEnergy.lean",
       "module": "Conjectures.Goldbach.DeepEvenFejerLocalEnergy",
@@ -25764,6 +25788,21 @@
         "arc-budget"
       ],
       "route_source": "bilinear-minor-dispersion"
+    },
+    {
+      "id": "bv-endpoint-split",
+      "title": {
+        "zh": "端点 BV 的小模数/顶端段拆分",
+        "en": "Small-modulus / top-segment split of the endpoint BV premise"
+      },
+      "description": {
+        "zh": "把端点 q≤⌊√X⌋ 的 BV 前提拆为已验证的小模数段（roughFifthBV）与开放的顶端段；归约 T_top→P 已本地核验。",
+        "en": "Split the endpoint q<=floor(sqrt X) BV premise into the verified small-modulus segment (roughFifthBV) and an open top segment; the reduction T_top -> P is locally verified."
+      },
+      "feeds": [
+        "modulus-certificates"
+      ],
+      "route_source": "bv-endpoint-split"
     },
     {
       "id": "character-arc-windows",
